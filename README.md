@@ -105,6 +105,27 @@ docker run -d -p 8000:8000 -p 8501:8501 -e GEMINI_API_KEY="your_api_key_here" --
 
 ---
 
+## 🌐 Live Cloud Deployment
+
+### Method 1: Streamlit Cloud + Render (Recommended)
+1. **Deploy FastAPI Backend on Render**:
+   - Push repository to GitHub.
+   - Go to [Render.com](https://render.com) -> New Web Service -> Connect GitHub repo.
+   - Build Command: `pip install -r requirements.txt`
+   - Start Command: `uvicorn backend.main:app --host 0.0.0.0 --port $PORT`
+   - Environment Variable: Add `GEMINI_API_KEY`.
+2. **Deploy Streamlit Frontend on Streamlit Community Cloud**:
+   - Go to [share.streamlit.io](https://share.streamlit.io/) -> New App -> Select repository.
+   - Main file path: `frontend/app.py`.
+   - Set secret / environment variable `BACKEND_URL` pointing to your deployed Render URL.
+
+### Method 2: Single Container Deployment (Render / Hugging Face Spaces)
+- Deploy using the included `Dockerfile` directly on **Render** (Docker Web Service) or **Hugging Face Spaces** (Docker SDK).
+- Exposes both FastAPI and Streamlit UI in a single container.
+
+---
+
+
 ## 📡 REST API Reference
 
 ### `POST /api/analyze`
