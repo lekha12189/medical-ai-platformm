@@ -1,0 +1,22 @@
+# Core Deep Learning & Computer Vision
+torch
+torchvision
+grad-cam
+opencv-python
+pillow
+
+# GenAI Integrations
+google-genai
+
+
+# Web Backend API
+fastapi
+uvicorn
+python-multipart
+httpx
+
+# Web Frontend Dashboard
+streamlit
+
+# Database & ORM (sqlite3 is in Python standard library)
+sqlalchemy
