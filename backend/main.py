@@ -15,7 +15,7 @@ from database.db import save_prediction_record, get_all_records, get_record_by_i
 
 app = FastAPI(
     title="Medical AI Platform API",
-    description="REST API for Deep Learning Medical Image Classification, Grad-CAM Heatmap Explainability, and Gemini LLM Clinical Reports.",
+    description="REST API for Multimodal Medical Image Analysis, Grad-CAM Heatmap Explainability, and Gemini Vision Clinical Reports.",
     version="1.0.0",
 )
 
@@ -53,7 +53,7 @@ async def analyze_image(
     file: UploadFile = File(...),
     notes: Optional[str] = Form(None)
 ):
-    """Analyze uploaded medical scan: Run ResNet18 model, generate Grad-CAM overlay, draft LLM report, & save to DB."""
+    """Analyze uploaded medical scan: Run ResNet18 model, generate Grad-CAM overlay, draft Multimodal Gemini Vision report, & save to DB."""
     if not file.filename:
         raise HTTPException(status_code=400, detail="Uploaded file must have a valid filename.")
     
@@ -71,12 +71,14 @@ async def analyze_image(
         probabilities = pred_dict["probabilities"]
         gradcam_overlay_base64 = analysis_res["gradcam_overlay_base64"]
         
-        # 2. LLM Clinical Report Generation (Google GenAI)
+        # 2. Multimodal LLM Clinical Report Generation (Google Gemini Vision)
         llm_report = generate_clinical_report(
             prediction=predicted_class,
             confidence=confidence,
             filename=file.filename,
-            additional_notes=notes
+            additional_notes=notes,
+            image_bytes=image_bytes,
+            mime_type=file.content_type if file.content_type else "image/png"
         )
         
         # 3. Persist record to SQLite database
